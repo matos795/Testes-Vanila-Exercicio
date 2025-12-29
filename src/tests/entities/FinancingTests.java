@@ -55,4 +55,18 @@ public class FinancingTests {
         });
     }
 
+    @Test
+    public void setMonthsShouldUpdateDataWhenValidData() {
+        Financing financing = FinancingFactory.createBasicFinancing();
+        financing.setMonths(90);
+        Assertions.assertEquals(90, financing.getMonths());
+    }
+
+    @Test
+    public void setMonthsShouldThrowIllegalArgumentExceptionWhenInvalidData() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            Financing financing = FinancingFactory.createBasicFinancing();
+            financing.setMonths(70);
+        });
+    }
 }
