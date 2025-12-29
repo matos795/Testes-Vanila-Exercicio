@@ -24,4 +24,19 @@ public class FinancingTests {
             Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 20);
         });
     }
+
+    @Test
+    public void setTotalAmountShouldUpdateDataWhenValidData() {
+        Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 80);
+        financing.setTotalAmount(90000.0);
+        Assertions.assertEquals(90000.0, financing.getTotalAmount());
+    }
+
+    @Test
+    public void setTotalAmountShouldThrowIllegalArgumentExceptionWhenInvalidData() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 80);
+            financing.setTotalAmount(110000.0);
+        });
+    }
 }
