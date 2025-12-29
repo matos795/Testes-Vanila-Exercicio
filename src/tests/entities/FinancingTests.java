@@ -11,7 +11,7 @@ public class FinancingTests {
     @Test
     public void constructorShouldCreateObjectWhenCorrectData() {
 
-        Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 80);
+        Financing financing = FinancingFactory.createBasicFinancing();
         
         Assertions.assertEquals(100000.0, financing.getTotalAmount());
         Assertions.assertEquals(2000.0, financing.getIncome());
@@ -27,7 +27,7 @@ public class FinancingTests {
 
     @Test
     public void setTotalAmountShouldUpdateDataWhenValidData() {
-        Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 80);
+        Financing financing = FinancingFactory.createBasicFinancing();
         financing.setTotalAmount(90000.0);
         Assertions.assertEquals(90000.0, financing.getTotalAmount());
     }
@@ -35,8 +35,24 @@ public class FinancingTests {
     @Test
     public void setTotalAmountShouldThrowIllegalArgumentExceptionWhenInvalidData() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            Financing financing = FinancingFactory.createFinancing(100000.0, 2000.0, 80);
+            Financing financing = FinancingFactory.createBasicFinancing();
             financing.setTotalAmount(110000.0);
         });
     }
+
+    @Test
+    public void setIncomeShouldUpdateDataWhenValidData() {
+        Financing financing = FinancingFactory.createBasicFinancing();
+        financing.setIncome(4000.0);
+        Assertions.assertEquals(4000.0, financing.getIncome());
+    }
+
+    @Test
+    public void setIncomeShouldThrowIllegalArgumentExceptionWhenInvalidData() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            Financing financing = FinancingFactory.createBasicFinancing();
+            financing.setIncome(1900.0);
+        });
+    }
+
 }
