@@ -69,4 +69,18 @@ public class FinancingTests {
             financing.setMonths(70);
         });
     }
+
+    @Test
+    public void entryShouldCalculateCorrectly() {
+        Financing financing = FinancingFactory.createBasicFinancing();
+
+        Assertions.assertEquals(20000.0, financing.entry());
+    }
+
+    @Test
+    public void quotaShouldCalculateCorrectly() {
+        Financing financing = FinancingFactory.createBasicFinancing();
+
+        Assertions.assertEquals(1000.0, financing.quota());
+    }
 }
